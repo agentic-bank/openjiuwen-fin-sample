@@ -1,6 +1,6 @@
 # openjiuwen-sample：Agent 业务开发样例（银行信贷场景）
 
-做业务系统的人想给信贷、风控、客服这类系统加 Agent 功能（自动查档、跑审批、生成意见、多轮对话）时，可以照这个仓库的样例写。Python 样例使用开源 openjiuwen Agent Core 官方 API（01–19 适配 `openjiuwen==0.1.16`；25 Harness RSI 适配 `openjiuwen==0.1.20`；新结构场景样例 `26_consumer_loan_precheck_ask_user` 的 Python 版适配 `openjiuwen==0.1.20`、Java 版适配 `com.openjiuwen:agent-core-java:0.1.16`）；另有 5 个老的 Java 样例，演示三层子智能体委派、完整调用链日志、Langfuse 对接、自定义工具 Rail 和 KV Cache 亲和开关，适配 `com.openjiuwen:agent-core-java:0.1.16`。一个特性一个文件夹，配套 README 写清楚运行前提、代码讲解、验收方式和实测输出。完整索引见 [FEATURES.md](FEATURES.md)。
+仓库包含 30 个独立样例。01–29 涵盖信贷业务中的工具调用、审批、客户记忆与多智能体协作，30 用研发任务演示动态编排。下方的样例索引按 SDK 分组，每个条目链接到对应目录。
 
 样例只 import 官方包，仓库里没有自封装的第二套 API。觉得框架接口不好用，按 [AGENTS.md](AGENTS.md) 的约定去 agent-core 仓库提 Issue / PR，把改进做进框架本体。
 
@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Python 版 Agent Core | 01–19、25、26_consumer_loan_precheck_ask_user | 01–19 用 `openjiuwen==0.1.16`；25 用 `0.1.20`、`main.py` + `test.py`；新样例按场景目录，`python/` 用 `0.1.20` | 本文下方的 Python 说明 |
 | Java 版 Agent Core | 20–24、26_consumer_loan_precheck_ask_user | 老样例 `com.openjiuwen:agent-core-java:0.1.16`，Java `main` / Maven；新样例的 `java/` 同一版本 | [Java 版 README](README-JAVA.md) |
-| Java AgentHint | 28_credit_review_agent_hint | `com.openjiuwen:agent-core-java:0.1.17`，`java/` / Maven；Python 待实现 | [样例28](samples/28_credit_review_agent_hint/README.md) |
+| Java 场景样例 | 27、28、29、30 | 27、28、30 使用 `agent-core-java:0.1.17`；29 使用 `agent-core-java:0.1.16` 和 `agent-core-memory-java:0.1.16` | 运行入口见下方 Java 样例索引 |
 
 两套 SDK 的项目结构和 API 分别以对应语言的官方示例为准。Java 开发者从 [Java 指南](README-JAVA.md) 的样例 23 开始，无需安装 Python 版 `openjiuwen`。
 
@@ -19,7 +19,7 @@ Java 性能验证见 [算力亲和 benchmark](benchmarks/java_ascend_affinity/RE
 前提就两个：Python 3.11+（在 3.13 实测过），一个 OpenAI 兼容的模型服务。样例默认连本机 LM Studio（`http://127.0.0.1:1234/v1`），最快路径：
 
 ```bash
-pip install -U openjiuwen
+pip install openjiuwen==0.1.16
 cd samples/01_hello_react_agent
 python main.py
 ```
@@ -79,7 +79,7 @@ Python 开发从 01 开始，Java 开发从 23 开始，再按对应语言和业
 | [25 harness_rsi](samples/25_harness_rsi/) | 持续演进信贷 Agent 的 Prompt 与 Skill | 官方 Single Harness RSI；业界标准 Skill 目录（SKILL.md + references/ + scripts/）；6+4 冻结评测集；业务入口与独立 UT 验收 |
 | [26 consumer_loan_precheck_ask_user](samples/26_consumer_loan_precheck_ask_user/) | 客户自己输入贷款问题，Agent 追问金额/期限、运行者自己填答案，再给出预审意见 | 人机交互：`ask_user` 追问 + 规则预审（Python + Java 双语言） |
 
-### Java SDK：20–24
+### Java SDK：20–24、27–30（双语言样例 26 见上表）
 
 | 样例 | 业务场景 | 对应能力 |
 |---|---|---|
@@ -88,6 +88,10 @@ Python 开发从 01 开始，Java 开发从 23 开始，再按对应语言和业
 | [22 java_langfuse](samples/22_java_langfuse/) | 将征信核验的 Agent、模型和工具轨迹导出到 Langfuse | Java 官方 OTel handler + OTLP/HTTP，含本地导出验收 |
 | [23 java_tool_rails](samples/23_java_tool_rails/) | 放款金额自定义校验、大额审批暂停恢复、银行接口临时错误重试 | Java AgentRail + BaseInterruptRail；main 简洁，验收写在 JUnit |
 | [24 java_ascend_affinity](samples/24_java_ascend_affinity/) | 多轮信贷复核、旧工具结果压缩 | 官方亲和开关；普通调用已验收，昇腾效果待服务端验证 |
+| [27 全流程信贷超级智能体](samples/27_credit_full_process_super_agent/README.md) | 客户通过 Web 页面办理业务，后台展示主管与专员的实时委派过程 | 在 java/ 下运行 mvn compile exec:java，打开 http://127.0.0.1:8080 配置模型 |
+| [28 信贷复核与 AgentHint](samples/28_credit_review_agent_hint/README.md) | 查询客户征信，观察会话缓存的生命周期 | 在 java/ 下运行，需支持工具调用的模型 |
+| [29 信贷客户记忆助手](samples/29_credit_customer_memory/README.md) | 并排比较有记忆和无记忆时的客户问答 | 按样例说明启动 Agent Memory、配置对话与嵌入模型，再启动 Java 应用 |
+| [30 Leader-Worker 动态编排](samples/30_simple_leader_worker/README.md) | Leader 将研发需求拆成任务，根据成员回报安排返工 | Maven 入口位于样例根目录，可用 -Ddemo.assembleOnly=true 验证装配 |
 
 每个样例目录的 README 都含：场景说明、代码讲解、运行与验收方式、实测输出、注意点。其中“注意点”记的是真实踩过的坑（返回值形态、默认超时这类），换模型、升版本前值得先看。
 
@@ -107,9 +111,9 @@ python run_all_samples.py 26_consumer_loan_precheck_ask_user  # 按编号/场景
 
 跑全部样例前，把剩余依赖装齐：`pip install chromadb mcp "openjiuwen[a2a]"`，分别供 09/11 的向量库、18 的 MCP 服务端、16 的 A2A 使用。
 
-这些 pip 依赖属于 Python 样例。包含 20–24 的全量回归还需要 JDK / Maven，以及 [Java 指南](README-JAVA.md) 列出的额外验收前提。Java 业务入口和 JUnit 可直接通过 Maven 运行，仓库级 Python 调度脚本是可选入口。
+这些 pip 依赖属于 Python 样例。包含 Java 样例的回归还需要 JDK / Maven，以及 [Java 指南](README-JAVA.md) 列出的额外验收前提。Java 业务入口和 JUnit 可直接通过 Maven 运行，仓库级 Python 调度脚本是可选入口。
 
-本地 CPU 推理下全量一次约 25~40 分钟，生产/CI 里建议接云端网关。
+回归脚本沿用当前 Python 解释器。按样例指定的 SDK 版本分环境运行 01–19 与 25–26；Java 单元通过 Maven 传入 `-Preal-model` 执行测试，实际覆盖范围由各样例的 POM 决定。29 的端到端运行还需按其 README 准备记忆服务。
 
 ## 验收口径
 
