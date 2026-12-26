@@ -33,6 +33,9 @@ Python 样例 01–19 适配 `openjiuwen==0.1.16`，`25_harness_rsi` 适配 `ope
 | Agent Memory 服务端（REST + Web Portal）+ Java Agent Core ExternalMemoryRail 接入 + 有记忆/无记忆双回答 + 五层记忆 + 偏好/风险/关系召回场景 + 模型配置；真实 DeepSeek/Embedding 实测 | [29 credit_customer_memory](samples/29_credit_customer_memory/) |
 
 | Java AgentHint：信贷复核、多轮缓存生命周期；Java SDK 0.1.17，Python 待实现，兼容服务效果待验收 | [28 credit_review_agent_hint](samples/28_credit_review_agent_hint/) |
+| A2A 四种实现模式（进程内委派 / Tool·MCP 封装 / A2A Server-Client / agentgateway 网关发现）；Python 全四种，Java 方式1-2；真实模型实测 | [31 a2a_patterns](samples/31_a2a_patterns/) |
+
+| 代码沙箱三种隔离级别（本地目录沙箱 / WASM 沙箱 / 虚拟机沙箱）；Agent 调技能执行 DTI 风控脚本；Java 版 SysOperation+Chicory+Docker，Python 待实现 | [32 risk_script_sandbox](samples/32_risk_script_sandbox/) |
 
 性能实验工具：[Java 算力亲和 benchmark](benchmarks/java_ascend_affinity/README.md)，自动生成客户端指标、服务端指标获取位置及结论报告。
 

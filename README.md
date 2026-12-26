@@ -78,6 +78,8 @@ Python 开发从 01 开始，Java 开发从 23 开始，再按对应语言和业
 | [19 skill_use](samples/19_skill_use/) | 贷前审查规范写成 SKILL.md，Agent 按需读取技能并遵循执行 | Agent Skill：注册技能 + 提示注入 + 按需装载 |
 | [25 harness_rsi](samples/25_harness_rsi/) | 持续演进信贷 Agent 的 Prompt 与 Skill | 官方 Single Harness RSI；业界标准 Skill 目录（SKILL.md + references/ + scripts/）；6+4 冻结评测集；业务入口与独立 UT 验收 |
 | [26 consumer_loan_precheck_ask_user](samples/26_consumer_loan_precheck_ask_user/) | 客户自己输入贷款问题，Agent 追问金额/期限、运行者自己填答案，再给出预审意见 | 人机交互：`ask_user` 追问 + 规则预审（Python + Java 双语言） |
+| [31 a2a_patterns](samples/31_a2a_patterns/) | 四种方式实现 Agent 调 Agent：进程内委派、Tool/MCP 封装、A2A 协议、agentgateway 网关发现 | A2A 全模式对比（Python 全四种 + Java 方式1-2） |
+| [32 risk_script_sandbox](samples/32_risk_script_sandbox/) | 风控脚本在三种沙箱中执行：本地目录沙箱、WASM 沙箱、虚拟机沙箱 | 代码沙箱三级隔离（SysOperation+Chicory+Docker）；Java 版已实现，Python 待实现 |
 
 ### Java SDK：20–24
 
@@ -105,7 +107,7 @@ python run_all_samples.py 26_consumer_loan_precheck_ask_user  # 按编号/场景
 
 脚本按编号/场景名顺序执行：老纯 Maven 样例直接运行 JUnit；老 Python 样例优先运行 `test.py`，否则运行 `main.py`；新结构样例跑 `python/tests/` 的 unittest（以及 `java/` 的 JUnit，如果该目录有 `pom.xml`）。逐条打印 `[PASS]/[FAIL]` 和耗时，最后汇总通过数，退出码非 0 即失败。
 
-跑全部样例前，把剩余依赖装齐：`pip install chromadb mcp "openjiuwen[a2a]"`，分别供 09/11 的向量库、18 的 MCP 服务端、16 的 A2A 使用。
+跑全部样例前，把剩余依赖装齐：`pip install chromadb mcp "openjiuwen[a2a]" a2a-sdk`，分别供 09/11 的向量库、18 的 MCP 服务端、16/31 的 A2A 使用。方式 4 额外需要 [agentgateway](https://github.com/agentgateway/agentgateway) binary（见样例 README）。
 
 这些 pip 依赖属于 Python 样例。包含 20–24 的全量回归还需要 JDK / Maven，以及 [Java 指南](README-JAVA.md) 列出的额外验收前提。Java 业务入口和 JUnit 可直接通过 Maven 运行，仓库级 Python 调度脚本是可选入口。
 
